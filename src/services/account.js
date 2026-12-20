@@ -9,9 +9,9 @@ const scenario = document.querySelector("#scenario");
 function render(profile) {
   document.querySelector("#account").hidden = !profile;
   document.querySelector("#welcome").hidden = !!profile;
-  const menu = document.querySelector('[data-menu="desktop"]');
-  menu.querySelector("[data-login]").hidden = !!profile;
-  menu.querySelector("[data-logout]").hidden = !profile;
+  // Deux menus (ordinateur et téléphone) : on les met à jour tous les deux.
+  for (const button of document.querySelectorAll("[data-login]")) button.hidden = !!profile;
+  for (const button of document.querySelectorAll("[data-logout]")) button.hidden = !profile;
   if (profile) {
     form.elements.namedItem("name").value = profile.name;
     form.elements.namedItem("birthday").value = displayDate(profile.birthday);

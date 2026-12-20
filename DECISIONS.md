@@ -38,6 +38,13 @@ Correction : `restoreSession()` appelle `GET /api/profile`. Une réponse 200 aff
 
 Vérifié dans le navigateur : connexion puis actualisation (profil affiché), déconnexion puis actualisation (reste déconnecté). Pas de test automatisé pour ce ticket.
 
+### BUG-002 · « Connexion démo » affiché sur téléphone une fois connecté
+Cause : la barre de navigation contient deux menus (ordinateur et téléphone), mais `render` ne mettait à jour que celui d'ordinateur.
+
+Correction : mise à jour de tous les boutons `[data-login]` et `[data-logout]`.
+
+Vérifié dans le navigateur en 375 px (connecté, déconnecté, reconnecté) et en 1280 px (connecté). Pas de test automatisé pour ce ticket.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 
