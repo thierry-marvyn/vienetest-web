@@ -1,4 +1,5 @@
 import { request } from "./api.js";
+import { withLock } from "./lock.js";
 import { displayDate, profilePayload, saveResult } from "./profile.js";
 
 const form = document.querySelector("#profile");
@@ -36,17 +37,19 @@ for (const button of document.querySelectorAll("[data-login]"))
 for (const button of document.querySelectorAll("[data-logout]"))
   button.onclick = () => changeSession("DELETE");
 
-form.addEventListener("submit", async event => {
+form.addEventListener("submit", event => {
   event.preventDefault();
-  status.textContent = "Enregistrement…";
-  try {
-    const response = await request("/profile", "PUT", profilePayload(new FormData(form)));
-    const result = await saveResult(response);
-    if (result.expired) render(null);
-    status.textContent = result.message;
-  } catch {
-    status.textContent = "Service inaccessible. Réessayez.";
-  }
+  withLock(form.querySelector("button"), async () => {
+    status.textContent = "Enregistrement…";
+    try {
+      const response = await request("/profile", "PUT", profilePayload(new FormData(form)));
+      const result = await saveResult(response);
+      if (result.expired) render(null);
+      status.textContent = result.message;
+    } catch {
+      status.textContent = "Service inaccessible. Réessayez.";
+    }
+  });
 });
 
 document.querySelector("#reset").onclick = async () => {

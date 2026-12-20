@@ -12,7 +12,7 @@ Deux solutions possibles :
 1. **Retenue** : `return value;`. L'API envoie déjà une date `AAAA-MM-JJ` (`LocalDate`), sans heure : aucune conversion n'est nécessaire.
 2. Alternative : `new Date(value + "T00:00:00Z").toISOString().slice(0, 10)`. La lecture et l'écriture se font en UTC. Cela rejette un texte non conforme ou vide (`RangeError`), mais pas toutes les dates impossibles : `2026-02-31` devient `2026-03-03`.
 
-La solution 1 est retenue car le serveur valide et fait foi. L'intention du code d'origine (peut-être une validation) n'est pas connue.
+La solution 1 est retenue car le serveur valide et fait foi.
 
 ### BUG-003 · Faux « Profil enregistré »
 Cause : `fetch` ne rejette pas sur une erreur HTTP, seulement quand aucune réponse n'arrive. `response.ok` n'était pas vérifié.
@@ -23,6 +23,13 @@ Correction : `saveResult(response)` lit le statut avant d'afficher un message.
 - Autre refus : « Profil non enregistré. » suivi du message du serveur ; le formulaire reste affiché.
 
 Vérifié par un test unitaire (500, 401, 200) et avec la simulation dans le navigateur (500, 409, 401, normal). La coupure réseau n'a pas été testée. L'affichage d'une erreur 400 près du champ reste à faire.
+
+### BUG-004 · Double envoi
+Cause : rien n'empêchait un second envoi pendant que la première requête était en cours.
+
+Correction : `withLock(button, task)` désactive le bouton, ignore les appels suivants et le réactive dans un `finally`, donc aussi après un échec.
+
+Vérifié par deux tests unitaires et dans le navigateur avec la réponse lente (une seule requête PUT).
 
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
