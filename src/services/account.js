@@ -1,0 +1,63 @@
+import { request } from "./api.js";
+import { displayDate, profilePayload } from "./profile.js";
+
+const form = document.querySelector("#profile");
+const status = document.querySelector("#status");
+const scenario = document.querySelector("#scenario");
+
+function render(profile) {
+  document.querySelector("#account").hidden = !profile;
+  document.querySelector("#welcome").hidden = !!profile;
+  const menu = document.querySelector('[data-menu="desktop"]');
+  menu.querySelector("[data-login]").hidden = !!profile;
+  menu.querySelector("[data-logout]").hidden = !profile;
+  if (profile) {
+    form.elements.namedItem("name").value = profile.name;
+    form.elements.namedItem("birthday").value = displayDate(profile.birthday);
+  } else {
+    form.reset();
+  }
+}
+
+async function changeSession(method) {
+  status.textContent = "";
+  try {
+    const response = await request("/session", method);
+    if (!response.ok) throw new Error();
+    scenario.value = "";
+    render(method === "POST" ? await response.json() : null);
+  } catch {
+    status.textContent = "Connexion au service impossible.";
+  }
+}
+
+for (const button of document.querySelectorAll("[data-login]"))
+  button.onclick = () => changeSession("POST");
+for (const button of document.querySelectorAll("[data-logout]"))
+  button.onclick = () => changeSession("DELETE");
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  status.textContent = "Enregistrement…";
+  try {
+    await request("/profile", "PUT", profilePayload(new FormData(form)));
+    status.textContent = "Profil enregistré.";
+  } catch {
+    status.textContent = "Service inaccessible. Réessayez.";
+  }
+});
+
+document.querySelector("#reset").onclick = async () => {
+  if (!confirm("Effacer les adresses et restaurer le profil de démonstration ?")) return;
+  try {
+    scenario.value = "";
+    const response = await request("/reset", "POST");
+    if (!response.ok) throw new Error();
+    render(await response.json());
+    status.textContent = "Données réinitialisées.";
+  } catch {
+    status.textContent = "Réinitialisation impossible. Vérifiez la session.";
+  }
+};
+
+render(null);

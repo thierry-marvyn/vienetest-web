@@ -1,68 +1,48 @@
-# Projet : Création utilisateur et mise à jour infos utilisateur
+# Mission frontend · Le carnet d’adresses de Camille
 
-## Objectif
-Créer une page web où l'utilisateur peut s'inscrire ou se connecter. Une fois connecté, les boutons *Log in* et *Sign up* disparaissent et sont remplacés par une icône de profil et un bouton *Logout*. Lorsqu'on clique sur l'icône de profil, l'utilisateur est redirigé vers une page où il peut compléter ses informations personnelles.
+Vous reprenez un espace client en Astro et Tailwind. Camille peut ouvrir une session de démonstration et modifier son profil. L’équipe a reçu cinq signalements et souhaite permettre la gestion des adresses de livraison depuis la même page.
 
-## Étapes
+**3 heures maximum après [installation](README.md)**. Nous acceptons une livraison partielle. Privilégiez un parcours fiable que vous savez expliquer. L’API Spring est fournie et prête à l’emploi. Seul le dépôt web est à rendre. Aucune inscription, authentification réelle ou modification des autres pages n’est demandée.
 
-### 1. Création de la structure de base de la page
-- Ajouter deux éléments dans le header de l'application :
-  - *icone de profil utilisateur* : pour afficher la page du profil de l'utilisateur.
-  - *Log out* : pour déconnecter l'utilisateur.
+## 1. Fiabiliser le profil
 
-### 2. Formulaire de connexion (Log in)
-- Créer un formulaire de connexion qui s'affiche lorsque l'utilisateur clique sur *Log in*. Le formulaire doit contenir :
-  - Un champ *Email* (type : email).
-  - Un champ *Mot de passe* (type : password).
-  - Un bouton *Log in* pour soumettre.
+| Ticket | Signalement |
+| --- | --- |
+| BUG-001 | Après actualisation, Camille doit se reconnecter alors que sa session est encore valide. Une déconnexion explicite doit rester effective après actualisation. |
+| BUG-002 | Sur téléphone, le menu propose encore de se connecter quand le profil est visible. |
+| BUG-003 | Après un refus du serveur, Camille lit que son profil a été enregistré. |
+| BUG-004 | En connexion lente, un double clic sur Enregistrer déclenche deux écritures. |
+| BUG-005 | La date de naissance du compte de démo est le 15 juin 2001. Dans certains fuseaux horaires, une autre date apparaît. |
 
-### 3. Formulaire d'inscription (Sign up)
-- Créer un formulaire d'inscription qui s'affiche lorsque l'utilisateur clique sur *Sign up*. Ce formulaire doit contenir :
-  - Un champ *Email* (type : email).
-  - Un champ *Mot de passe* (type : password).
-  - Un champ *Confirmation de mot de passe* (type : password).
-  - Un bouton *Sign up* pour soumettre.
+Commencez par les risques de perte ou d’altération de données. Consignez les tickets traités et la façon de vérifier vos corrections.
 
-### 4. Affichage conditionnel des formulaires
-- Lorsque l'utilisateur clique sur *Log in*, le formulaire de connexion doit s'afficher et celui d'inscription doit disparaître.
-- Lorsque l'utilisateur clique sur *Sign up*, le formulaire d'inscription doit s'afficher et celui de connexion doit disparaître.
+## 2. Livrer le carnet d’adresses
 
-### 5. Simulation de la connexion
-- Après une inscription ou connexion réussie (simulation en JavaScript), les boutons *Log in* et *Sign up* dans le header doivent disparaître.
-- Ils doivent être remplacés par une *icône de profil* et un bouton *Logout*.
+Sur la page d’accueil connectée, affichez les adresses de l’API et prévoyez un état vide. Permettez d’ajouter une adresse, de choisir la principale et de supprimer une adresse. Après actualisation, on doit retrouver les données du serveur. L’édition d’une adresse existante est hors périmètre.
 
-### 6. Page de profil utilisateur
-- Lorsque l'utilisateur clique sur l'icône de profil, il est redirigé vers une nouvelle page contenant un formulaire où il peut compléter ses informations personnelles. Ce formulaire doit inclure :
-  - *Nom* : champ à compléter.
-  - *Prénom* : champ à compléter.
-  - *Date de naissance* : champ à compléter.
-  - *Genre* : boutons radio (Homme, Femme).
-  - *Email* : pré-rempli.
-  - *Mot de passe* : pré-rempli.
-  - *Adresse* : champ à compléter.
-  - *Code postal* : champ à compléter.
-  - *Ville* : champ à compléter.
-  - *Pays* : champ à compléter.
-  - *Texte biographique* : champ textarea pour une bio.
+- Chaque adresse comporte rue et numéro (120 caractères maximum), ville (80 maximum), pays et code postal. Tous les champs sont requis. France (FR) accepte cinq chiffres et Belgique (BE) quatre. Conservez les zéros initiaux.
+- Cinq adresses maximum. Une adresse identique sur les quatre champs est un doublon. Ignorez la casse et les espaces superflus dans la rue et la ville.
+- La première devient principale. Tant que le carnet contient des adresses, exactement une est principale. Pour la supprimer, désignez d’abord une remplaçante, sauf si elle est seule.
+- Le serveur fait foi. Aidez Camille à comprendre une action indisponible et à corriger les erreurs. Prévoyez des libellés accessibles, une utilisation au clavier et un affichage sur téléphone.
 
-### 7. Validation des champs
-- Ajouter des règles de validation pour chaque champ du formulaire :
-  - *Email* : doit être une adresse email valide.
-  - *Mot de passe* : doit contenir au moins 8 caractères.
-  - *Nom* et *Prénom* : ne doivent pas être vides.
-  - *Date de naissance* : doit être au format date valide.
-  - *Adresse*, *Code postal*, *Ville* : ne doivent pas être vides.
-  - *Genre* : un bouton radio doit être sélectionné.
-  - *Texte biographique* : doit contenir maximum 120 caractères.
+## 3. Vérifier les cas difficiles
 
-### 8. Gestion de la déconnexion (Log out)
-- Lorsque l'utilisateur clique sur le bouton *Logout, il est redirigé vers la page d'accueil et les boutons **Log in* et *Sign up* doivent réapparaître dans le header.
+Le README de **vienetest-api** décrit les requêtes. Le sélecteur « Simulation API » permet de répéter un incident. Revenez en mode Normal pour réessayer.
 
-## Bonus
-- Ajouter des messages d'erreur personnalisés sous chaque champ en cas d'erreur de validation.
-- Styliser les formulaires avec du CSS pour améliorer l'interface utilisateur.
-- Veiller à respecter les principe d'[accessibilité](https://developer.mozilla.org/en-US/docs/Web/Accessibility).
+| Situation | Attendu |
+| --- | --- |
+| Délai de 3 secondes | Progression visible, une seule requête par action en cours |
+| 400 | Erreur près du champ si identifiable, sinon message général |
+| 401 | Quitter l’espace connecté, expliquer l’expiration et permettre la reconnexion |
+| 409 | Expliquer le conflit sans afficher une modification fictive |
+| 500 ou réseau coupé | Conserver la saisie, signaler l’échec et permettre une nouvelle tentative |
 
----
+Testez au moins deux comportements de votre choix avec des tests automatisés supplémentaires. Expliquez les vérifications manuelles complémentaires. Si le temps manque, indiquez ce qui reste à faire.
 
-Avec ces étapes, vous devriez être en mesure de créer une page complète avec un système d'inscription, de connexion et de gestion du profil utilisateur.
+## Remise et entretien
+
+Renvoyez le projet web par le canal convenu, sans node_modules, dist ni secrets, avec [DECISIONS.md](DECISIONS.md) complété. N’utilisez que des données fictives. Vous pouvez consacrer par exemple 45 min au profil, 90 min au carnet et 45 min aux tests et à la remise.
+
+L’IA est autorisée. Vous êtes responsable du code livré et devez pouvoir le vérifier, l’expliquer et le modifier. Son utilisation ou son absence ne rapporte ni ne retire de points. Aucun historique de conversation n’est demandé.
+
+Le rendu compte pour 35 points (fonctionnement, lisibilité, tests, erreurs et accessibilité). Une revue de 30 min sans IA compte pour 30 points (compréhension, choix et recul critique). Une évolution de 45 min compte pour 35 points (diagnostic, adaptation et méthode). Vous aurez 5 min de réflexion et 15 min de travail sans IA, puis 20 min avec vos outils et 5 min de restitution.
