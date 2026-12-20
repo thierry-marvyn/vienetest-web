@@ -65,6 +65,9 @@ Vérifié par des tests unitaires et dans le navigateur : 409 et 500 (aucun chan
 ### Erreur 400 du profil
 Quand le serveur désigne `name` ou `birthday` (nom fait d'espaces, date dans le futur), l'erreur s'affiche sous le champ, qui reçoit le focus. Sinon le message reste général : c'est le cas de la simulation 400, qui désigne `postalCode`, absent de ce formulaire.
 
+### Connexion, déconnexion et réinitialisation
+Un verrou commun empêche les doubles envois et un message de progression s'affiche. Une session expirée pendant la réinitialisation ramène à l'écran déconnecté. La simulation « Réponse lente » ne s'applique pas à ces routes : vérifié en ralentissant les requêtes dans le navigateur.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 

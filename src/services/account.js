@@ -42,16 +42,34 @@ document.querySelector("#address-retry").onclick = () => loadAddresses(sessionEx
 setupAddressForm(sessionExpired);
 setupAddressList(sessionExpired);
 
-async function changeSession(method) {
-  status.textContent = "";
-  try {
-    const response = await request("/session", method);
-    if (!response.ok) throw new Error();
-    scenario.value = "";
-    render(method === "POST" ? await response.json() : null);
-  } catch {
-    status.textContent = "Connexion au service impossible.";
-  }
+// Connexion, déconnexion et réinitialisation : une seule à la fois, avec une progression visible.
+const sessionLock = { disabled: false };
+
+function sessionAction(pending, task) {
+  const buttons = document.querySelectorAll("[data-login], [data-logout], #reset");
+  return withLock(sessionLock, async () => {
+    buttons.forEach(button => (button.disabled = true));
+    status.textContent = pending;
+    try {
+      await task();
+    } finally {
+      buttons.forEach(button => (button.disabled = false));
+    }
+  });
+}
+
+function changeSession(method) {
+  return sessionAction(method === "POST" ? "Connexion…" : "Déconnexion…", async () => {
+    try {
+      const response = await request("/session", method);
+      if (!response.ok) throw new Error();
+      scenario.value = "";
+      render(method === "POST" ? await response.json() : null);
+      status.textContent = "";
+    } catch {
+      status.textContent = "Connexion au service impossible.";
+    }
+  });
 }
 
 for (const button of document.querySelectorAll("[data-login]"))
@@ -80,17 +98,20 @@ form.addEventListener("submit", event => {
   });
 });
 
-document.querySelector("#reset").onclick = async () => {
+document.querySelector("#reset").onclick = () => {
   if (!confirm("Effacer les adresses et restaurer le profil de démonstration ?")) return;
-  try {
-    scenario.value = "";
-    const response = await request("/reset", "POST");
-    if (!response.ok) throw new Error();
-    render(await response.json());
-    status.textContent = "Données réinitialisées.";
-  } catch {
-    status.textContent = "Réinitialisation impossible. Vérifiez la session.";
-  }
+  sessionAction("Réinitialisation…", async () => {
+    try {
+      scenario.value = "";
+      const response = await request("/reset", "POST");
+      if (response.status === 401) return sessionExpired();
+      if (!response.ok) throw new Error();
+      render(await response.json());
+      status.textContent = "Données réinitialisées.";
+    } catch {
+      status.textContent = "Réinitialisation impossible. Réessayez.";
+    }
+  });
 };
 
 // Au chargement, c'est le serveur qui dit si la session est encore valide.
