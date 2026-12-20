@@ -14,6 +14,16 @@ Deux solutions possibles :
 
 La solution 1 est retenue car le serveur valide et fait foi. L'intention du code d'origine (peut-être une validation) n'est pas connue.
 
+### BUG-003 · Faux « Profil enregistré »
+Cause : `fetch` ne rejette pas sur une erreur HTTP, seulement quand aucune réponse n'arrive. `response.ok` n'était pas vérifié.
+
+Correction : `saveResult(response)` lit le statut avant d'afficher un message.
+- Succès : « Profil enregistré. »
+- 401 : retour à l'écran déconnecté et invitation à se reconnecter.
+- Autre refus : « Profil non enregistré. » suivi du message du serveur ; le formulaire reste affiché.
+
+Vérifié par un test unitaire (500, 401, 200) et avec la simulation dans le navigateur (500, 409, 401, normal). La coupure réseau n'a pas été testée. L'affichage d'une erreur 400 près du champ reste à faire.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 
