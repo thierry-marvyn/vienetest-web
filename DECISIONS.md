@@ -45,6 +45,11 @@ Correction : mise à jour de tous les boutons `[data-login]` et `[data-logout]`.
 
 Vérifié dans le navigateur en 375 px (connecté, déconnecté, reconnecté) et en 1280 px (connecté). Pas de test automatisé pour ce ticket.
 
+### Carnet d'adresses · affichage
+La liste vient de `GET /api/addresses` (`services/addresses.js`). Trois états distincts : chargement, carnet vide, échec avec un bouton « Réessayer ». Un échec n'est jamais présenté comme un carnet vide. Les textes sont insérés avec `textContent`, pour qu'une saisie ne soit pas interprétée comme du HTML.
+
+Vérifié par deux tests unitaires et dans le navigateur (vide, deux adresses, panne 500 puis nouvelle tentative). Restent à faire : ajout, adresse principale, suppression.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 

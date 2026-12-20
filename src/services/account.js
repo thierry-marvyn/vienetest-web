@@ -1,3 +1,4 @@
+import { clearAddresses, loadAddresses } from "./addresses.js";
 import { request } from "./api.js";
 import { withLock } from "./lock.js";
 import { displayDate, profilePayload, saveResult } from "./profile.js";
@@ -15,10 +16,19 @@ function render(profile) {
   if (profile) {
     form.elements.namedItem("name").value = profile.name;
     form.elements.namedItem("birthday").value = displayDate(profile.birthday);
+    loadAddresses(sessionExpired);
   } else {
     form.reset();
+    clearAddresses();
   }
 }
+
+function sessionExpired() {
+  render(null);
+  status.textContent = "Votre session a expiré. Reconnectez-vous.";
+}
+
+document.querySelector("#address-retry").onclick = () => loadAddresses(sessionExpired);
 
 async function changeSession(method) {
   status.textContent = "";

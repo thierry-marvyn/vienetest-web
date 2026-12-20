@@ -29,12 +29,15 @@ import "@fontsource-variable/bricolage-grotesque";
           </section>
           <section>
             <h2>Adresses de livraison</h2>
-            <div class="rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-600">
+            <p id="address-state" role="status" class="mb-3 text-slate-600"></p>
+            <button id="address-retry" type="button" hidden>Réessayer</button>
+            <div id="address-empty" hidden class="rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-600">
               <svg class="mx-auto mb-3 text-teal-800" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
               </svg>
-              Le carnet d’adresses sera bientôt disponible.
+              Aucune adresse de livraison pour le moment.
             </div>
+            <ul id="address-list" class="grid gap-3"></ul>
           </section>
         </div>
         <aside class="mt-6 flex flex-wrap items-end justify-between gap-4 rounded-xl bg-slate-200/60 p-5">

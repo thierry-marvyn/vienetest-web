@@ -1,3 +1,8 @@
+export async function errorMessage(response) {
+  const body = await response.json().catch(() => ({}));
+  return body.message || "Réessayez.";
+}
+
 export function request(path, method = "GET", data) {
   const headers = {};
   if (data) headers["Content-Type"] = "application/json";
