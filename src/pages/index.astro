@@ -38,6 +38,37 @@ import "@fontsource-variable/bricolage-grotesque";
               Aucune adresse de livraison pour le moment.
             </div>
             <ul id="address-list" class="grid gap-3"></ul>
+            <h3 class="mb-3 mt-6 text-lg font-bold">Ajouter une adresse</h3>
+            <p id="address-limit" hidden class="mb-3 text-sm text-slate-600">Limite de cinq adresses atteinte : supprimez-en une pour en ajouter une autre.</p>
+            <form id="address-form" novalidate>
+              <fieldset id="address-fields" class="grid gap-4 disabled:opacity-60">
+                <legend class="sr-only">Nouvelle adresse, tous les champs sont requis</legend>
+                <p class="text-sm text-slate-600">Tous les champs sont requis.</p>
+                <div>
+                  <label>Rue et numéro<input name="street" required maxlength="120" autocomplete="street-address" aria-describedby="street-error" /></label>
+                  <p id="street-error" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                  <label>Ville<input name="city" required maxlength="80" autocomplete="address-level2" aria-describedby="city-error" /></label>
+                  <p id="city-error" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                  <label>Pays<select name="country" required autocomplete="country" aria-describedby="country-error">
+                    <option value="">Choisissez un pays</option>
+                    <option value="FR">France</option>
+                    <option value="BE">Belgique</option>
+                  </select></label>
+                  <p id="country-error" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                  <label>Code postal<input name="postalCode" required inputmode="numeric" autocomplete="postal-code" aria-describedby="postalCode-hint postalCode-error" /></label>
+                  <p id="postalCode-hint" class="mt-1 text-sm text-slate-600">Chiffres uniquement : 5 en France, 4 en Belgique.</p>
+                  <p id="postalCode-error" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <button>Ajouter l’adresse</button>
+              </fieldset>
+            </form>
+            <p id="address-feedback" role="status" class="mt-3 font-medium"></p>
           </section>
         </div>
         <aside class="mt-6 flex flex-wrap items-end justify-between gap-4 rounded-xl bg-slate-200/60 p-5">

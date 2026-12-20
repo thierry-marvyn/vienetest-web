@@ -50,6 +50,11 @@ La liste vient de `GET /api/addresses` (`services/addresses.js`). Trois états d
 
 Vérifié par deux tests unitaires et dans le navigateur (vide, deux adresses, panne 500 puis nouvelle tentative). Restent à faire : ajout, adresse principale, suppression.
 
+### Carnet d'adresses · ajout
+Validation dans le navigateur (`validateAddress`) pour aider à la saisie, avec les erreurs près des champs ; le serveur refait les contrôles et fait foi. Le code postal reste un texte, pour garder les zéros initiaux ; le champ ne garde que les chiffres à la frappe et au collage (« BP:11111 » devient « 11111 »), sans tronquer en silence : une longueur incorrecte est signalée à la validation. Les doublons sont laissés au serveur (409), dont le message est affiché. À cinq adresses, le formulaire est désactivé avec une explication. En cas d'échec, la saisie est conservée.
+
+Vérifié par des tests unitaires et dans le navigateur : champs vides, code postal invalide, simulations 400, 409, 500 et réponse lente (une seule requête), doublon, limite, actualisation, largeur 375 px. La coupure réseau n'a pas été testée.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 
