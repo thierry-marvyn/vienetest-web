@@ -7,7 +7,17 @@ const form = document.querySelector("#profile");
 const status = document.querySelector("#status");
 const scenario = document.querySelector("#scenario");
 
+// Erreurs sous les champs du profil ; sans argument, on les efface.
+function showProfileErrors(field, message) {
+  for (const name of ["name", "birthday"]) {
+    form.elements.namedItem(name).setAttribute("aria-invalid", String(name === field));
+    document.querySelector(`#profile-${name}-error`).textContent = name === field ? message : "";
+  }
+  if (field === "name" || field === "birthday") form.elements.namedItem(field).focus();
+}
+
 function render(profile) {
+  showProfileErrors();
   document.querySelector("#account").hidden = !profile;
   document.querySelector("#welcome").hidden = !!profile;
   // Deux menus (ordinateur et téléphone) : on les met à jour tous les deux.
@@ -53,11 +63,17 @@ form.addEventListener("submit", event => {
   event.preventDefault();
   withLock(form.querySelector("button"), async () => {
     status.textContent = "Enregistrement…";
+    showProfileErrors();
     try {
       const response = await request("/profile", "PUT", profilePayload(new FormData(form)));
       const result = await saveResult(response);
       if (result.expired) render(null);
       status.textContent = result.message;
+      // Si le serveur désigne un champ du formulaire, l'erreur s'affiche à côté.
+      if (result.field === "name" || result.field === "birthday") {
+        status.textContent = "Profil non enregistré. Corrigez le champ signalé.";
+        showProfileErrors(result.field, result.message.replace("Profil non enregistré. ", ""));
+      }
     } catch {
       status.textContent = "Service inaccessible. Réessayez.";
     }

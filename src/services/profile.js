@@ -9,7 +9,7 @@ export async function saveResult(response) {
   if (response.status === 401)
     return { expired: true, message: "Votre session a expiré. Reconnectez-vous." };
   const body = await response.json().catch(() => ({}));
-  return { expired: false, message: `Profil non enregistré. ${body.message || "Réessayez."}` };
+  return { expired: false, field: body.field || "", message: `Profil non enregistré. ${body.message || "Réessayez."}` };
 }
 
 export function profilePayload(formData) {

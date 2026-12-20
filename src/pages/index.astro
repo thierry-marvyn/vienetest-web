@@ -22,8 +22,14 @@ import "@fontsource-variable/bricolage-grotesque";
           <section>
             <h2>Mes informations</h2>
             <form id="profile" class="grid gap-5 sm:grid-cols-2">
-              <label>Nom complet<input name="name" required maxlength="80" autocomplete="name" /></label>
-              <label>Date de naissance<input name="birthday" type="date" required /></label>
+              <div>
+                <label>Nom complet<input name="name" required maxlength="80" autocomplete="name" aria-describedby="profile-name-error" /></label>
+                <p id="profile-name-error" class="mt-1 text-sm text-red-700"></p>
+              </div>
+              <div>
+                <label>Date de naissance<input name="birthday" type="date" required aria-describedby="profile-birthday-error" /></label>
+                <p id="profile-birthday-error" class="mt-1 text-sm text-red-700"></p>
+              </div>
               <button class="sm:col-span-2 sm:justify-self-start">Enregistrer</button>
             </form>
           </section>

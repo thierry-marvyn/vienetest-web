@@ -62,6 +62,9 @@ Mise en page : les deux blocs sont empilés en pleine largeur pour équilibrer l
 
 Vérifié par des tests unitaires et dans le navigateur : 409 et 500 (aucun changement affiché), changement de principale, suppression, largeur 375 px. La coupure réseau n'a pas été testée.
 
+### Erreur 400 du profil
+Quand le serveur désigne `name` ou `birthday` (nom fait d'espaces, date dans le futur), l'erreur s'affiche sous le champ, qui reçoit le focus. Sinon le message reste général : c'est le cas de la simulation 400, qui désigne `postalCode`, absent de ce formulaire.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 

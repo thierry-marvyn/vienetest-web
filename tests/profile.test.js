@@ -19,7 +19,10 @@ test("la date de naissance ne change pas avec le fuseau horaire", () => {
 
 test("un refus du serveur n'est jamais annoncé comme un succès", async () => {
   const refus = await saveResult(Response.json({ message: "Service indisponible." }, { status: 500 }));
-  assert.deepEqual(refus, { expired: false, message: "Profil non enregistré. Service indisponible." });
+  assert.deepEqual(refus, { expired: false, field: "", message: "Profil non enregistré. Service indisponible." });
+
+  const saisie = await saveResult(Response.json({ message: "Date de naissance invalide.", field: "birthday" }, { status: 400 }));
+  assert.equal(saisie.field, "birthday");
 
   const expiree = await saveResult(new Response(null, { status: 401 }));
   assert.equal(expiree.expired, true);
