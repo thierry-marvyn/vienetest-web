@@ -1,4 +1,4 @@
-import { clearAddresses, loadAddresses, setupAddressForm } from "./addresses.js";
+import { clearAddresses, loadAddresses, setupAddressForm, setupAddressList } from "./addresses.js";
 import { request } from "./api.js";
 import { withLock } from "./lock.js";
 import { displayDate, profilePayload, saveResult } from "./profile.js";
@@ -30,6 +30,7 @@ function sessionExpired() {
 
 document.querySelector("#address-retry").onclick = () => loadAddresses(sessionExpired);
 setupAddressForm(sessionExpired);
+setupAddressList(sessionExpired);
 
 async function changeSession(method) {
   status.textContent = "";

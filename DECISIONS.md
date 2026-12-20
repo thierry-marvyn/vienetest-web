@@ -51,9 +51,16 @@ La liste vient de `GET /api/addresses` (`services/addresses.js`). Trois états d
 Vérifié par deux tests unitaires et dans le navigateur (vide, deux adresses, panne 500 puis nouvelle tentative). Restent à faire : ajout, adresse principale, suppression.
 
 ### Carnet d'adresses · ajout
-Validation dans le navigateur (`validateAddress`) pour aider à la saisie, avec les erreurs près des champs ; le serveur refait les contrôles et fait foi. Le code postal reste un texte, pour garder les zéros initiaux ; le champ ne garde que les chiffres à la frappe et au collage (« BP:11111 » devient « 11111 »), sans tronquer en silence : une longueur incorrecte est signalée à la validation. Les doublons sont laissés au serveur (409), dont le message est affiché. À cinq adresses, le formulaire est désactivé avec une explication. En cas d'échec, la saisie est conservée.
+Validation dans le navigateur (`validateAddress`) pour aider à la saisie, avec les erreurs près des champs ; le serveur refait les contrôles et fait foi. Le code postal reste un texte, pour garder les zéros initiaux ; le champ ne garde que les chiffres à la frappe et au collage (« BP:11111 » devient « 11111 »), et s'arrête à 5 chiffres en France, 4 en Belgique ; l'indication suit le pays choisi. Changer de pays ne coupe pas un code déjà saisi : il est signalé. Les doublons sont laissés au serveur (409), dont le message est affiché. À cinq adresses, le formulaire est désactivé avec une explication. En cas d'échec, la saisie est conservée.
 
 Vérifié par des tests unitaires et dans le navigateur : champs vides, code postal invalide, simulations 400, 409, 500 et réponse lente (une seule requête), doublon, limite, actualisation, largeur 375 px. La coupure réseau n'a pas été testée.
+
+### Carnet d'adresses · adresse principale et suppression
+Liste à boutons radio, la principale en premier (tri d'affichage). Deux boutons uniques agissent sur l'adresse cochée : « Définir comme principale » et « Supprimer » (avec confirmation). Cocher n'enregistre rien : au clavier, les flèches enverraient sinon une requête à chaque déplacement. Le glisser-déposer a été écarté (clavier et téléphone). La suppression bloquée de la principale est expliquée au clic sur « Supprimer », sans envoyer de requête (`actionState`) ; la page reste épurée. La liste affichée est uniquement celle renvoyée par le serveur ; après un 404 ou un 409 elle est relue.
+
+Mise en page : les deux blocs sont empilés en pleine largeur pour équilibrer la page.
+
+Vérifié par des tests unitaires et dans le navigateur : 409 et 500 (aucun changement affiché), changement de principale, suppression, largeur 375 px. La coupure réseau n'a pas été testée.
 
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
