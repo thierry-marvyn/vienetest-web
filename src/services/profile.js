@@ -1,5 +1,6 @@
 export function displayDate(value) {
-  return new Date(value + "T00:00:00").toISOString().slice(0, 10);
+  // Date civile "AAAA-MM-JJ" : aucune conversion, sinon le fuseau peut décaler le jour.
+  return value;
 }
 
 export function profilePayload(formData) {
