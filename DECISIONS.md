@@ -31,6 +31,13 @@ Correction : `withLock(button, task)` désactive le bouton, ignore les appels su
 
 Vérifié par deux tests unitaires et dans le navigateur avec la réponse lente (une seule requête PUT).
 
+### BUG-001 · Reconnexion demandée après actualisation
+Cause : au chargement, la page affichait toujours l'écran déconnecté (`render(null)`) sans interroger le serveur.
+
+Correction : `restoreSession()` appelle `GET /api/profile`. Une réponse 200 affiche le profil, un 401 laisse déconnecté sans message, tout autre échec est signalé. Rien n'est stocké côté navigateur : le cookie de session et le serveur font foi.
+
+Vérifié dans le navigateur : connexion puis actualisation (profil affiché), déconnexion puis actualisation (reste déconnecté). Pas de test automatisé pour ce ticket.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 

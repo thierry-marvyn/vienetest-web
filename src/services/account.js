@@ -65,4 +65,16 @@ document.querySelector("#reset").onclick = async () => {
   }
 };
 
+// Au chargement, c'est le serveur qui dit si la session est encore valide.
+async function restoreSession() {
+  try {
+    const response = await request("/profile");
+    if (response.ok) render(await response.json());
+    else if (response.status !== 401) status.textContent = "Connexion au service impossible.";
+  } catch {
+    status.textContent = "Connexion au service impossible.";
+  }
+}
+
 render(null);
+restoreSession();
