@@ -1,5 +1,5 @@
 import { request } from "./api.js";
-import { displayDate, profilePayload } from "./profile.js";
+import { displayDate, profilePayload, saveResult } from "./profile.js";
 
 const form = document.querySelector("#profile");
 const status = document.querySelector("#status");
@@ -40,8 +40,10 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   status.textContent = "Enregistrement…";
   try {
-    await request("/profile", "PUT", profilePayload(new FormData(form)));
-    status.textContent = "Profil enregistré.";
+    const response = await request("/profile", "PUT", profilePayload(new FormData(form)));
+    const result = await saveResult(response);
+    if (result.expired) render(null);
+    status.textContent = result.message;
   } catch {
     status.textContent = "Service inaccessible. Réessayez.";
   }

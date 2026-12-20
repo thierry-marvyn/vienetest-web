@@ -5,6 +5,15 @@ Temps consacré et éventuelles instructions de lancement supplémentaires —
 ## Périmètre
 Tickets traités, fonctionnalités livrées, ordre de priorité et points non terminés —
 
+### BUG-005 · Date de naissance décalée
+Cause : `new Date(value + "T00:00:00")` est lu en heure locale, puis `toISOString()` écrit en UTC. En UTC+1 ou plus, on obtient la veille.
+
+Deux solutions possibles :
+1. **Retenue** : `return value;`. L'API envoie déjà une date `AAAA-MM-JJ` (`LocalDate`), sans heure : aucune conversion n'est nécessaire.
+2. Alternative : `new Date(value + "T00:00:00Z").toISOString().slice(0, 10)`. La lecture et l'écriture se font en UTC. Cela rejette un texte non conforme ou vide (`RangeError`), mais pas toutes les dates impossibles : `2026-02-31` devient `2026-03-03`.
+
+La solution 1 est retenue car le serveur valide et fait foi. L'intention du code d'origine (peut-être une validation) n'est pas connue.
+
 ## Vérifications
 Commandes, scénarios, résultats observés et éventuels échecs —
 
